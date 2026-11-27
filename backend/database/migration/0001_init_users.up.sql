@@ -13,3 +13,29 @@ CREATE TABLE IF NOT EXISTS users (
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 );
 
+CREATE TABLE IF NOT EXISTS contacts (
+    id INT PRIMARY KEY AURO_INCRECMENT,
+    user_id TEXT NOT NULL UNIQUE,
+    phone_number TEXT NOT NULL,
+    FOREIGN KEY (user_id) REFRENCES users(id)
+);
+
+## user can have multiple emergency contacts
+CREATE TABLE IF NOT EXISTS emergency_contacts (
+    user_id TEXT NOT NULL,
+    phone_number TEXT NOT NULL,
+    relationship VARCHAR(25) NOT NULL, 
+    name VARCHAR2(25) NOT NULL,
+    PRIMARY KEY (phone_number, user_id),
+    FOREIGN KEY (user_id) REFRENCES users(id)
+);
+
+CREATE TABLE IF NOT EXISTS addresses (
+    id INT PRIMARY KEY AURO_INCRECMENT,
+    user_id TEXT NOT NULL UNIQUE,
+    postal_code TEXT NOT NULL,
+    country TEXT NOT NULL,
+    city TEXT NOT NULL,
+    FOREIGN KEY (user_id) REFRENCES users(id)
+);
+

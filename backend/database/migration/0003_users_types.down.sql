@@ -1,0 +1,4 @@
+DROP TABLE IF EXISTS students;
+DROP TABLE IF EXISTS staff;
+DROP TRIGGER IF EXISTS trg_staff_id;
+DROP TRIGGER IF EXISTS trg_students_id;

@@ -1,0 +1,4 @@
+DELETE TABLE IF EXISTS users;
+DELETE TABLE IF EXISTS addresses;
+DELETE TABLE IF EXISTS contacts;
+DELETE TABLE IF EXISTS emergency_contacts;

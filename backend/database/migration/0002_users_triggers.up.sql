@@ -1,0 +1,8 @@
+CREATE TRIGGER IF NOT EXISTS trg_users_update 
+AFTER UPDATE ON users
+FOR EACH ROW
+BEGIN
+    UPDATE users
+    SET updated_at = CURRENT_TIMESTAMP
+    WHERE id = OLD.ID;
+END;

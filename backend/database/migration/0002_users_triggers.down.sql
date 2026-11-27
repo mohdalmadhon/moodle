@@ -1,1 +1,1 @@
-DELETE TRIGGER IF EXISTS trg_users_update;
+DROP TRIGGER IF EXISTS trg_users_update;

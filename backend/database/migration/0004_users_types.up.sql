@@ -1,19 +1,21 @@
 CREATE TABLE IF NOT EXISTS students (
-    user_id TEXT NOT NULL UNIQUE,
-    student_id CHAR(9) NOT PRIMARY KEY,
+    user_id VARCHAR(36) NOT NULL UNIQUE,
+    student_id CHAR(9) PRIMARY KEY,
     program_id INTEGER NOT NULL,
-    enrollment_date DATE NOT NULL DECLARE CURRENT_TIMESTAMP,
-    gradutaion_date DATE DEFAULT NULL,
-    FOREIGN KEY (user_id) REFRENCES users(id),
-    FOREIGN KEY (program_id) REFRENCES programs(id)
+    status VARCHAR(20) NOT NULL DEFAULT 'active',
+    enrollment_date DATE NOT NULL DEFAULT (CURRENT_DATE),
+    graduation_date DATE DEFAULT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (program_id) REFERENCES programs(id)
 );
 
 CREATE TABLE IF NOT EXISTS staff (
-    user_id TEXT NOT NULL UNIQUE,
-    staff_id PRIMARY KEY,
-    hired_date DATE NOT NULL DECLARE CURRENT_TIMESTAMP,
+    user_id VARCHAR(36) NOT NULL UNIQUE,
+    staff_id CHAR(10) PRIMARY KEY,
+    hired_date DATE NOT NULL DEFAULT (CURRENT_DATE),
     department_id INTEGER NOT NULL,
-    FOREIGN KEY (department_id) REFRENCES departments(id)
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (department_id) REFERENCES departments(id)
 );
 
 ## need completion
@@ -48,7 +50,7 @@ BEGIN
 
     SET current_year = YEAR(NEW.hired_date);
 
-    SELECT IFNULL(MAX(CAST(SUBSTRING(staff_id, 6) AS UNSIGNED)), 0) + 1
+    SELECT IFNULL(MAX(CAST(SUBSTRING(staff_id, 5) AS UNSIGNED)), 0) + 1
     INTO next_num
     FROM staff
     WHERE staff_id LIKE CONCAT(current_year, '%');

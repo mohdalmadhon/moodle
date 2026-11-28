@@ -1,3 +1,5 @@
+DROP TRIGGER IF EXISTS trg_course_prerequisites_insert;
+DROP TRIGGER IF EXISTS trg_course_prerequisites_update;
 DROP TABLE IF EXISTS section_schedules;
 DROP TABLE IF EXISTS course_prerequisites;
 DROP TABLE IF EXISTS program_courses;

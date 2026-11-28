@@ -17,9 +17,9 @@ CREATE TABLE IF NOT EXISTS courses (
     name VARCHAR(150) NOT NULL UNIQUE,
     description TEXT,
     credit_hours INT NOT NULL,
-    FOREIGN KEY (department_id) REFERENCES departments(id),
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (department_id) REFERENCES departments(id)
 );
 
 CREATE TABLE IF NOT EXISTS programs (
@@ -42,10 +42,10 @@ CREATE TABLE IF NOT EXISTS course_sections (
     section_number VARCHAR(25) NOT NULL,
     capacity INTEGER NOT NULL,
     status ENUM('Open', 'Closed', 'Cancelled') NOT NULL DEFAULT 'Open',
-    FOREIGN KEY (course_id) REFERENCES courses(id),
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    UNIQUE (course_id, section_number)
+    UNIQUE (course_id, section_number),
+    FOREIGN KEY (course_id) REFERENCES courses(id)
 );
 
 ## courses that belong to each program
@@ -68,7 +68,9 @@ CREATE TABLE IF NOT EXISTS course_prerequisites (
 
 ## MySQL doesn't allow a CHECK on columns used in CASCADE foreign keys,
 ## so these triggers stop a course from being its own prerequisite
-CREATE TRIGGER IF NOT EXISTS trg_course_prerequisites_insert
+DROP TRIGGER IF EXISTS trg_course_prerequisites_insert;
+
+CREATE TRIGGER trg_course_prerequisites_insert
 BEFORE INSERT ON course_prerequisites
 FOR EACH ROW
 BEGIN
@@ -78,7 +80,9 @@ BEGIN
     END IF;
 END;
 
-CREATE TRIGGER IF NOT EXISTS trg_course_prerequisites_update
+DROP TRIGGER IF EXISTS trg_course_prerequisites_update;
+
+CREATE TRIGGER trg_course_prerequisites_update
 BEFORE UPDATE ON course_prerequisites
 FOR EACH ROW
 BEGIN

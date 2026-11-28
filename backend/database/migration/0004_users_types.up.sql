@@ -19,7 +19,9 @@ CREATE TABLE IF NOT EXISTS staff (
 );
 
 ## need completion
-CREATE TRIGGER IF NOT EXISTS trg_students_id 
+DROP TRIGGER IF EXISTS trg_students_id;
+
+CREATE TRIGGER trg_students_id
 BEFORE INSERT ON students
 FOR EACH ROW
 BEGIN    
@@ -41,7 +43,9 @@ BEGIN
     SET NEW.student_id = CONCAT(current_year, LPAD(next_num, 5, '0'));
 END;
 
-CREATE TRIGGER IF NOT EXISTS trg_staff_id 
+DROP TRIGGER IF EXISTS trg_staff_id;
+
+CREATE TRIGGER trg_staff_id
 BEFORE INSERT ON staff
 FOR EACH ROW
 BEGIN    
